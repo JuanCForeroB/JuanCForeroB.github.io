@@ -1,85 +1,150 @@
 <!DOCTYPE html>
-<!-- This HTML file provides a simple example of a portfolio page. It contains a header, a few sections, and a few charts. -->
-<!-- It works with the three css files in this folder: example1.css, example2.css and example3.css. -->
-<!-- The HTML file defines the structure of the page, and the CSS files define how it looks. -->
-<!-- The CSS examples are all designed to work with this page. Try swapping them out on line 29 and see what happens. -->
-
-<!-- Take a look around and make your own copy to adapt for your own use. -->
-
-<!-- This is a comment -->
-<!-- Comments are not displayed in the browser -->
-<!-- They can be used to leave notes in the code -->
-
-<html> 
-    <!-- HTML is heirarchial: tags like this define elements on the page. 
-    Each tag does something different. For example:
-        - The <html> tag defines the whole document.
-        - The <h1> tag defines a large heading
-        - The <p> tag defines a paragraph
-        - Tags appear as an opening <div> and closing </div> pair
-    -->
-
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- The head tag links to resources our page needs and defines information about it. Tags in the <head> aren't displayed on the page. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>London’s economy by sector</title>
 
-    <!-- This is a link to a stylesheet which contains rules about how each element on the page should be defined-->
-    <!-- Try swapping to example3.css or another, and take a look at each example.css to see if you understand it-->
-    <link rel="stylesheet" type="text/css" href="Theme.css">
-    <title>My Portfolio</title> <!-- The title displayed in the browser tab, not on the page itself -->
+  <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
 
-    <!-- This is a link to the vega-lite packages which we're using to make graphs -->
-    <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
+  <style>
+    body {
+      margin: 0;
+      background: #f7f3eb;
+      color: #123f49;
+      font-family: system-ui, sans-serif;
+    }
 
-    <style>
-        /* CSS styles can be defined here, or in a separate CSS file */
-        #chartGrid {
-            display: flex;
-        }
-    
-</style>
+    main {
+      max-width: 1200px;
+      margin: auto;
+      padding: 32px 20px;
+    }
+
+    h1 {
+      margin-bottom: 8px;
+    }
+
+    a {
+      color: #087f83;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .panel {
+      min-width: 0;
+      padding: 14px;
+      background: #fffdf8;
+      border: 1px solid #dedbd3;
+      border-radius: 8px;
+    }
+
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+    }
+
+    .chart {
+      width: 100%;
+    }
+
+    @media (max-width: 950px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
-    
-<body class="portfolio-page">
-    <header class="compact-header">
-  <div class="header-info">
-    <h1>Juan Camilo Forero Buitrago</h1>
 
-    <p class="header-course">
-      PP434 · Automated Data Visualisation for Policymaking
-      <span>Autumn Term 2026/27</span>
+<body>
+  <main>
+    <nav>
+      <a href="portfolio.html">← Back to portfolio</a>
+    </nav>
+
+    <h1>London’s economy by sector</h1>
+    <p>
+      Each chart shows the ONS quarterly volume index for one selected industry.
     </p>
 
-    <div class="header-social">
-      <a href="https://www.linkedin.com/in/jcforerob/">LinkedIn</a>
-      <a href="https://github.com/JuanCForeroB">GitHub</a>
-        <a href="FORERO__JuanCamilo_RESUME.pdf" target="_blank" rel="noopener">CV (PDF)</a>
-    </div>
-  </div>
+    <div id="chart-grid" class="grid"></div>
 
-  <nav class="header-buttons" aria-label="Main navigation">
-    <a href="index.html">Home</a>
-    <a href="portfolio.html">Portfolio ↗</a>
-    <a href="project.html">Project ↗</a>
-  </nav>
-</header>
-    
-<div class="CC6: Loops. Build a UK devolution dashboard">
-   
-  <main class="portfolio-content">
+    <footer>
+      <a href="https://colab.research.google.com/drive/1GWAhRHgl9xlTL1IpMVFI5uEJD6XFD5RX#scrollTo=KVTNgVA_TqN0">
+        Open the Google Colab notebook
+      </a>
+      ·
+      <a href="https://www.ons.gov.uk/economy/grossdomesticproductgdp/datasets/quarterlycountryandregionalgdp">
+        Source: Office for National Statistics
+      </a>
+    </footer>
+  </main>
 
-<div class="portfolio-banner">
-  <h2>CC6: Loops. Build a UK devolution dashboard</h2>
-</div>
-    
-    <!-- We're organising the page into sections, with each section containing a chart, title and a description -->
-    <section>
-        </div>
-    </section>
+  <script type="module">
+    const rawBase =
+      "https://raw.githubusercontent.com/JuanCForeroB/JuanCForeroB.github.io/main/";
 
+    const sectors = [
+      ["F", "Construction"],
+      ["G", "Wholesale and retail trade"],
+      ["H", "Transportation and storage"],
+      ["I", "Accommodation and food services"],
+      ["J", "Information and communication"],
+      ["K", "Finance and insurance"]
+    ];
+
+    const grid = document.querySelector("#chart-grid");
+
+    async function loadDashboard() {
+      const response = await fetch("./LondonChart.json");
+
+      if (!response.ok) {
+        throw new Error(`LondonChart.json returned HTTP ${response.status}`);
+      }
+
+      const template = await response.json();
+
+      for (const [code, title] of sectors) {
+        const panel = document.createElement("section");
+        panel.className = "panel";
+
+        const heading = document.createElement("h2");
+        heading.textContent = title;
+
+        const chart = document.createElement("div");
+        chart.className = "chart";
+
+        panel.append(heading, chart);
+        grid.append(panel);
+
+        // Reuse the template with this sector's raw data file.
+        const spec = structuredClone(template);
+        spec.data.url = `${rawBase}data_London_ONS-${code}.json`;
+
+        vegaEmbed(chart, spec, { actions: false }).catch(error => {
+          chart.textContent = `Could not load the chart for ${title}.`;
+          console.error(error);
+        });
+      }
+    }
+
+    loadDashboard().catch(error => {
+      grid.textContent = "Could not load the dashboard template.";
+      console.error(error);
+    });
+  </script>
 </body>
-    
 </html>

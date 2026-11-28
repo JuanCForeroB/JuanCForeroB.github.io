@@ -1,0 +1,46 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "background": "#fffdf8",
+  "width": "container",
+  "height": 190,
+  "autosize": {"type": "fit-x", "contains": "padding"},
+  "data": {
+    "url": "https://raw.githubusercontent.com/JuanCForeroB/JuanCForeroB.github.io/main/data_London_ONS-F.json",
+    "format": {"type": "json", "property": "observations"}
+  },
+  "transform": [
+    {
+      "calculate": "utcParse(datum.dimensions.Time.id, '%Y-q%q')",
+      "as": "date"
+    },
+    {
+      "calculate": "utcFormat(datum.date, '%Y-%b-%d')",
+      "as": "date_formatted"
+    },
+    {
+      "calculate": "toNumber(datum.observation)",
+      "as": "index"
+    }
+  ],
+  "mark": {"type": "line", "color": "#6B3F71",  "point": { "filled": true, "color": "#6B3F71", "size": 28}},
+  "encoding": {
+    "x": {
+      "field": "date",
+      "type": "temporal",
+      "scale": {"type": "utc"},
+      "axis": {"format": "%Y"},
+      "title": null
+    },
+    "y": {
+      "field": "index",
+      "type": "quantitative",
+      "scale": {"zero": false},
+      "title": "Quarterly volume index"
+    },
+    "tooltip": [
+      {"field": "date_formatted", "type": "nominal", "title": "Date"},
+      {"field": "index", "type": "quantitative", "title": "Index", "format": ".1f"}
+    ]
+  },
+  "config": {"view": {"stroke": null}}
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "background": "#FFFDF8",
+  "padding": 20,
+  "title": {
+    "text": "Consumer price inflation in Colombia",
+    "subtitle": "Source: World Bank, via FRED",
+    "anchor": "start",
+    "color": "#123F49",
+    "fontSize": 19,
+    "subtitleFontSize": 11,
+    "subtitleColor": "#64748B",
+    "offset": 20
+  },
+  "width": 600,
+  "height": 320,
+  "data": {
+    "url": "https://raw.githubusercontent.com/JuanCForeroB/JuanCForeroB.github.io/refs/heads/main/inflation_colombia.csv",
+    "format": {"type": "csv", "parse": {"Inflation": "number"}}
+  },
+  "transform": [
+    {
+      "calculate": "round(datum.Inflation * 100) / 100",
+      "as": "Inflation_rounded"
+    },
+    {"calculate": "utcFormat(datum.Date, '%Y')", "as": "Date_formatted"}
+  ],
+  "mark": {"type": "line", "color": "#A13D36"},
+  "encoding": {
+    "x": {
+      "field": "Date",
+      "type": "temporal",
+      "scale": {"type": "utc"},
+      "axis": {"format": "%Y"},
+      "title": "Year"
+    },
+    "y": {
+      "field": "Inflation_rounded",
+      "type": "quantitative",
+      "title": "Annual inflation (%)"
+    },
+    "tooltip": [
+      {"field": "Date_formatted", "type": "nominal", "title": "Date"},
+      {
+        "field": "Inflation_rounded",
+        "type": "quantitative",
+        "title": "Annual inflation (%)",
+        "format": ".2f"
+      }
+    ]
+  },
+  "config": {}
+}

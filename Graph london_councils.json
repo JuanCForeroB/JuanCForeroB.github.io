@@ -1,0 +1,57 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "background": "#FFFDF8",
+  "padding": 20,
+  "title": {
+    "text": "Who controls London's councils in 2026?",
+    "subtitle": "Source: OnLondon, borough election results | Note: party with a majority of seats after the 7 May 2026 elections",
+    "anchor": "start",
+    "color": "#123F49",
+    "fontSize": 19,
+    "subtitleFontSize": 11,
+    "subtitleColor": "#64748B",
+    "offset": 20
+  },
+  "width": 600,
+  "height": 460,
+  "data": {
+    "url": "https://cdn.jsdelivr.net/npm/vega-datasets@3/data/londonBoroughs.json",
+    "format": {"type": "topojson", "feature": "boroughs"}
+  },
+  "transform": [
+    {
+      "lookup": "id",
+      "from": {
+        "data": {
+          "url": "https://raw.githubusercontent.com/JuanCForeroB/JuanCForeroB.github.io/refs/heads/main/london_councils_2026.csv"
+        },
+        "key": "borough",
+        "fields": ["control"]
+      }
+    },
+    {"calculate": "datum.control || 'No council election'", "as": "control2"}
+  ],
+  "projection": {"type": "mercator"},
+  "mark": {"type": "geoshape", "stroke": "#FFFDF8", "strokeWidth": 1.5},
+  "encoding": {
+    "color": {
+      "field": "control2",
+      "type": "nominal",
+      "title": "Council control",
+      "scale": {"scheme": "tableau10"}
+    },
+    "tooltip": [
+      {"field": "id", "title": "Borough"},
+      {"field": "control2", "title": "Control"}
+    ]
+  },
+  "config": {
+    "view": {"stroke": "transparent"},
+    "legend": {
+      "titleColor": "#123F49",
+      "labelColor": "#123F49",
+      "titleFontSize": 12,
+      "labelFontSize": 11
+    }
+  }
+}

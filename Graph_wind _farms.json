@@ -1,0 +1,101 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "background": "#FFFDF8",
+  "padding": 20,
+  "title": {
+    "text": "Operational wind farms in Scotland, Wales and Northern Ireland",
+    "subtitle": "Source: DESNZ, Renewable Energy Planning Database (October 2026) | Note: onshore and offshore wind, by installed capacity (MW)",
+    "anchor": "start",
+    "color": "#123F49",
+    "fontSize": 19,
+    "subtitleFontSize": 11,
+    "subtitleColor": "#64748B",
+    "offset": 20
+  },
+  "width": 420,
+  "height": 640,
+  "projection": {"type": "mercator"},
+  "resolve": {"scale": {"color": "independent"}},
+  "layer": [
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/ITL1_UK_2021.json",
+        "format": {"type": "topojson", "feature": "geog"}
+      },
+      "transform": [
+        {
+          "calculate": "indexof(['TLL','TLM','TLN'], datum.properties.id) >= 0 ? 'nation' : 'other'",
+          "as": "kind"
+        }
+      ],
+      "mark": {"type": "geoshape", "stroke": "#FFFDF8", "strokeWidth": 1.2},
+      "encoding": {
+        "color": {
+          "field": "kind",
+          "type": "nominal",
+          "legend": null,
+          "scale": {
+            "domain": ["nation", "other"],
+            "range": ["#C4BCA8", "#E9E4D8"]
+          }
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/JuanCForeroB/JuanCForeroB.github.io/refs/heads/main/wind_farms_devolved_nations.csv"
+      },
+      "mark": {
+        "type": "circle",
+        "opacity": 0.85,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 0.6
+      },
+      "encoding": {
+        "longitude": {"field": "lon", "type": "quantitative"},
+        "latitude": {"field": "lat", "type": "quantitative"},
+        "size": {
+          "field": "mw",
+          "type": "quantitative",
+          "title": "MW",
+          "scale": {"type": "sqrt", "range": [10, 900]},
+          "legend": {
+            "values": [100, 500, 1000],
+            "symbolFillColor": "#9AA5A8",
+            "symbolStrokeColor": "#FFFFFF"
+          }
+        },
+        "color": {
+          "field": "type",
+          "type": "nominal",
+          "title": "Type",
+          "scale": {
+            "domain": ["Onshore", "Offshore"],
+            "range": ["#0B2E36", "#E4572E"]
+          }
+        },
+        "order": {"field": "mw", "sort": "descending"},
+        "tooltip": [
+          {"field": "site", "title": "Wind farm"},
+          {"field": "country", "title": "Nation"},
+          {"field": "type", "title": "Type"},
+          {
+            "field": "mw",
+            "type": "quantitative",
+            "title": "Capacity (MW)",
+            "format": ",.1f"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "view": {"stroke": "transparent"},
+    "legend": {
+      "titleColor": "#123F49",
+      "labelColor": "#123F49",
+      "titleFontSize": 12,
+      "labelFontSize": 11
+    }
+  }
+}

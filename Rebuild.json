@@ -50,14 +50,19 @@
       "scale": {"type": "band"},
       "axis": {"title": null, "grid": true, "tickBand": "extent"}
     },
-    "color": {
-      "field": "leader",
-      "type": "nominal",
-      "scale": {
-        "domain": ["Donald Trump", "Emmanuel Macron", "Xi Jinping", "Vladimir Putin"],
-        "range": ["#123F49", "#397DB8", "#D97706", "#8A3D78"]
-      },
-      "legend": {"title": null, "orient": "top"}
+"color": {
+  "field": "leader",
+  "type": "nominal",
+  "scale": {
+    "domain": ["Donald Trump", "Emmanuel Macron", "Xi Jinping", "Vladimir Putin"],
+    "range": ["#C8102E", "#002395", "#D9A000", "#0084D6"]
+  },
+  "legend": {
+    "title": null,
+    "orient": "top",
+    "columns": 2,
+    "labelExpr": "datum.label === 'Donald Trump' ? '🇺🇸 Donald Trump' : datum.label === 'Emmanuel Macron' ? '🇫🇷 Emmanuel Macron' : datum.label === 'Xi Jinping' ? '🇨🇳 Xi Jinping' : '🇷🇺 Vladimir Putin'"
+  }
     },
     "tooltip": [
       {"field": "leader", "type": "nominal", "title": "President"},

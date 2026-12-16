@@ -207,12 +207,18 @@
   <section id="cc7">
     <div class="chart-description">
       <h2>CC7 | Maps</h2>
+      <div id="Graph11" style="display: flex;"></div>
+      <div id="Graph12" style="display: flex;"></div>
     </div>
   </section>
 
   <section id="cc8">
     <div class="chart-description">
-      <h2>CC8 | Big data</h2>
+      <h2>CC8 | Big data: Extracting a story from millions of prices </h2>
+       <p>Using AutoCPI menu-photo prices, summarised as annual medians by meal and region, I kept seven main meals. The line chart indexes UK prices to 2017 = 100. The map averages each region's 2025 prices relative to the UK median, showing London is most expensive.</p>
+      <p> <strong>Link Google Collab python notebook </strong> <a href="https://colab.research.google.com/drive/1yJwaT8tfE9oDHnGwUyIFboJ4CaMiQdaV#scrollTo=UolUJgky9yOy"> click here </a> </p>
+       <div id="Graph13" style="display: flex"></div>
+      <div id="Graph14" style="display: flex;"></div>
     </div>
   </section>
 
@@ -264,6 +270,18 @@
 
         let graph_10="Graph_10.json"
         vegaEmbed ('#Graph10', graph_10)
+
+        let graph_11="Graph_wind _farms.json"
+        vegaEmbed ('#Graph11', graph_11)
+       
+        let graph_12="Graph london_councils.json"
+        vegaEmbed ('#Graph12', graph_12)
+
+        let graph_13="Graph_prices_meal.json"
+        vegaEmbed ('#Graph13', graph_13)
+
+        let graph_14="Map_prices meal.json"
+        vegaEmbed ('#Graph14', graph_14)
     </script>
 
 </body>

@@ -1,0 +1,193 @@
+iso3,country,dimension,group,account,payments_made,payments_received
+ARG,Argentina,age_cat,age 25+,81.1,62.9,46
+ARG,Argentina,age_cat,ages 15-24,84.4,75.6,43.2
+ARG,Argentina,education,prim edu or less,62.9,35.4,21
+ARG,Argentina,education,secondary edu or more,88.3,75.7,53.8
+ARG,Argentina,gender,men,78.9,65.1,42.6
+ARG,Argentina,gender,women,84.2,65.7,48
+ARG,Argentina,income,poorest 40%,74.7,57,40
+ARG,Argentina,income,richest 60%,86.4,71,49.1
+ARG,Argentina,laborforce,in laborforce,87.9,75,55.4
+ARG,Argentina,laborforce,out of laborforce,71.3,48.9,28.5
+ARG,Argentina,urbanicity,rural,76.7,57.6,41.7
+ARG,Argentina,urbanicity,urban,84.3,69.3,47.3
+BOL,Bolivia,age_cat,age 25+,58,38.6,22
+BOL,Bolivia,age_cat,ages 15-24,53.8,36.1,24.6
+BOL,Bolivia,education,prim edu or less,35.8,20.5,5.2
+BOL,Bolivia,education,secondary edu or more,66.7,46,30.8
+BOL,Bolivia,gender,men,60.3,42.2,27.9
+BOL,Bolivia,gender,women,53.5,33.8,17.6
+BOL,Bolivia,income,poorest 40%,45.6,29.2,12.7
+BOL,Bolivia,income,richest 60%,64.4,43.8,29.4
+BOL,Bolivia,laborforce,in laborforce,61.1,41.6,26.7
+BOL,Bolivia,laborforce,out of laborforce,43.7,26.7,10.5
+BOL,Bolivia,urbanicity,rural,49,30.6,20
+BOL,Bolivia,urbanicity,urban,63.9,44.6,25.2
+BRA,Brazil,age_cat,age 25+,86.8,68.1,50
+BRA,Brazil,age_cat,ages 15-24,84.4,78.2,61
+BRA,Brazil,education,prim edu or less,71.7,41.1,34.7
+BRA,Brazil,education,secondary edu or more,93.5,84.7,61.3
+BRA,Brazil,gender,men,90.9,74.7,55.3
+BRA,Brazil,gender,women,82.3,65.6,49
+BRA,Brazil,income,poorest 40%,78.1,59,46.7
+BRA,Brazil,income,richest 60%,91.9,77.3,55.6
+BRA,Brazil,laborforce,in laborforce,91.8,81.2,63.1
+BRA,Brazil,laborforce,out of laborforce,77.6,51.7,34.1
+BRA,Brazil,urbanicity,rural,85.4,63.8,52
+BRA,Brazil,urbanicity,urban,87.1,74.5,52.1
+COL,Colombia,age_cat,age 25+,55.8,40.4,27.7
+COL,Colombia,age_cat,ages 15-24,62.2,51.1,33.3
+COL,Colombia,education,prim edu or less,36.2,18.1,12.6
+COL,Colombia,education,secondary edu or more,64.5,51.2,34.6
+COL,Colombia,gender,men,63.7,47.4,34.7
+COL,Colombia,gender,women,51,38.1,23.4
+COL,Colombia,income,poorest 40%,42.9,28.2,18
+COL,Colombia,income,richest 60%,66.5,52.1,36
+COL,Colombia,laborforce,in laborforce,66.8,52.8,36.4
+COL,Colombia,laborforce,out of laborforce,40.3,24.8,15.8
+COL,Colombia,urbanicity,rural,51.5,35.6,26.3
+COL,Colombia,urbanicity,urban,60.5,46.8,30.4
+CRI,Costa Rica,age_cat,age 25+,72.3,44.3,45.4
+CRI,Costa Rica,age_cat,ages 15-24,67.1,46.9,40.8
+CRI,Costa Rica,education,prim edu or less,53.5,18.6,30.7
+CRI,Costa Rica,education,secondary edu or more,81.1,59,52.1
+CRI,Costa Rica,gender,men,74.5,48.1,50.2
+CRI,Costa Rica,gender,women,68.3,41.7,38.9
+CRI,Costa Rica,income,poorest 40%,62.8,31.9,37.1
+CRI,Costa Rica,income,richest 60%,77,53.5,49.4
+CRI,Costa Rica,laborforce,in laborforce,81,58.7,53.4
+CRI,Costa Rica,laborforce,out of laborforce,57.5,24.8,31.6
+CRI,Costa Rica,urbanicity,rural,71.6,44.3,47.6
+CRI,Costa Rica,urbanicity,urban,71.2,45.3,41.6
+DOM,Dominican Republic,age_cat,age 25+,70,39.2,42.9
+DOM,Dominican Republic,age_cat,ages 15-24,47.4,30.5,30.3
+DOM,Dominican Republic,education,prim edu or less,49.6,18.3,25.6
+DOM,Dominican Republic,education,secondary edu or more,73.5,47.8,48.1
+DOM,Dominican Republic,gender,men,68.2,43.8,39.3
+DOM,Dominican Republic,gender,women,61.4,30.8,40.7
+DOM,Dominican Republic,income,poorest 40%,53,21,29
+DOM,Dominican Republic,income,richest 60%,72.6,48,47.3
+DOM,Dominican Republic,laborforce,in laborforce,75.2,48.6,46.1
+DOM,Dominican Republic,laborforce,out of laborforce,47.4,18.2,29.8
+DOM,Dominican Republic,urbanicity,rural,65.5,35.4,40.7
+DOM,Dominican Republic,urbanicity,urban,64.4,38.2,39.6
+ECU,Ecuador,age_cat,age 25+,65.8,31.6,29.1
+ECU,Ecuador,age_cat,ages 15-24,60.5,35.9,31.1
+ECU,Ecuador,education,prim edu or less,50.1,13.4,18.1
+ECU,Ecuador,education,secondary edu or more,72.1,42.7,35.6
+ECU,Ecuador,gender,men,65.6,40.8,35.5
+ECU,Ecuador,gender,women,63.5,25.3,24.2
+ECU,Ecuador,income,poorest 40%,56.4,17.7,20.1
+ECU,Ecuador,income,richest 60%,69.9,42.7,35.9
+ECU,Ecuador,laborforce,in laborforce,70.3,38.7,35.3
+ECU,Ecuador,laborforce,out of laborforce,49.3,17,14.6
+ECU,Ecuador,urbanicity,rural,62.6,27.9,30.6
+ECU,Ecuador,urbanicity,urban,66.3,37,28.7
+GTM,Guatemala,age_cat,age 25+,39.7,17.7,10.4
+GTM,Guatemala,age_cat,ages 15-24,34.8,16,13.8
+GTM,Guatemala,education,prim edu or less,28.4,13,5.3
+GTM,Guatemala,education,secondary edu or more,50.1,22.7,18.7
+GTM,Guatemala,gender,men,44.6,21.1,14.5
+GTM,Guatemala,gender,women,32.5,13.7,8.6
+GTM,Guatemala,income,poorest 40%,28.3,12.3,5.7
+GTM,Guatemala,income,richest 60%,44.9,20.5,15.2
+GTM,Guatemala,laborforce,in laborforce,43.2,20.5,14.2
+GTM,Guatemala,laborforce,out of laborforce,29.7,11.5,6.5
+GTM,Guatemala,urbanicity,rural,32.7,14.3,9.6
+GTM,Guatemala,urbanicity,urban,50.6,23.6,15.3
+HND,Honduras,age_cat,age 25+,42.9,24.6,14.5
+HND,Honduras,age_cat,ages 15-24,41.2,29.1,19.4
+HND,Honduras,education,prim edu or less,32.6,18.9,9.2
+HND,Honduras,education,secondary edu or more,61.5,38.5,28.9
+HND,Honduras,gender,men,52.8,34,23.7
+HND,Honduras,gender,women,34.1,19.1,9.3
+HND,Honduras,income,poorest 40%,33.7,21.7,9.7
+HND,Honduras,income,richest 60%,48.2,28.5,19.8
+HND,Honduras,laborforce,in laborforce,51.6,33,23.6
+HND,Honduras,laborforce,out of laborforce,30,15.9,5.1
+HND,Honduras,urbanicity,rural,37.3,21.5,12.2
+HND,Honduras,urbanicity,urban,49.7,31.7,20.7
+MEX,Mexico,age_cat,age 25+,55.4,30,30.9
+MEX,Mexico,age_cat,ages 15-24,44.7,27.8,24.2
+MEX,Mexico,education,prim edu or less,35.2,10.6,15.9
+MEX,Mexico,education,secondary edu or more,60.9,37.8,35.4
+MEX,Mexico,gender,men,59.1,36.1,36.1
+MEX,Mexico,gender,women,47.4,23.5,23.3
+MEX,Mexico,income,poorest 40%,39.6,18.4,21.7
+MEX,Mexico,income,richest 60%,62,37,34.5
+MEX,Mexico,laborforce,in laborforce,59.1,37.4,33.8
+MEX,Mexico,laborforce,out of laborforce,42.8,16.3,22
+MEX,Mexico,urbanicity,rural,47.1,19.9,24.9
+MEX,Mexico,urbanicity,urban,57.2,36.4,32.6
+NIC,Nicaragua,age_cat,age 25+,21.8,13,
+NIC,Nicaragua,age_cat,ages 15-24,28.3,12.6,
+NIC,Nicaragua,education,prim edu or less,13.3,6.6,
+NIC,Nicaragua,education,secondary edu or more,33.5,19.2,
+NIC,Nicaragua,gender,men,26,13.6,
+NIC,Nicaragua,gender,women,21.2,12.3,
+NIC,Nicaragua,income,poorest 40%,19.6,10.3,
+NIC,Nicaragua,income,richest 60%,26.1,14.6,
+NIC,Nicaragua,laborforce,in laborforce,26.2,14.1,
+NIC,Nicaragua,laborforce,out of laborforce,16.4,9.8,
+NIC,Nicaragua,urbanicity,rural,19.9,10.2,
+NIC,Nicaragua,urbanicity,urban,27.6,16.2,
+PAN,Panama,age_cat,age 25+,65.9,43.8,33.8
+PAN,Panama,age_cat,ages 15-24,57.5,46.8,32.7
+PAN,Panama,education,prim edu or less,41.9,12,17.1
+PAN,Panama,education,secondary edu or more,70.4,53.7,38.3
+PAN,Panama,gender,men,70.4,46.6,38.3
+PAN,Panama,gender,women,58.1,42.4,29.2
+PAN,Panama,income,poorest 40%,45.5,24.3,18.8
+PAN,Panama,income,richest 60%,76.5,57.9,43.5
+PAN,Panama,laborforce,in laborforce,73,53.6,41.9
+PAN,Panama,laborforce,out of laborforce,50.7,30.7,21.1
+PAN,Panama,urbanicity,rural,55.9,32.8,27.5
+PAN,Panama,urbanicity,urban,73.9,58.2,40.8
+PER,Peru,age_cat,age 25+,61,45.9,31.4
+PER,Peru,age_cat,ages 15-24,53,49,27.4
+PER,Peru,education,prim edu or less,29.6,14,14.5
+PER,Peru,education,secondary edu or more,66.5,54.4,34.3
+PER,Peru,gender,men,62.5,50.9,37.4
+PER,Peru,gender,women,56.2,42.2,23.7
+PER,Peru,income,poorest 40%,44.6,28.5,19.3
+PER,Peru,income,richest 60%,69.1,58.5,38
+PER,Peru,laborforce,in laborforce,67.1,54.4,36.6
+PER,Peru,laborforce,out of laborforce,41.3,28.2,16.4
+PER,Peru,urbanicity,rural,55.7,39.1,27.2
+PER,Peru,urbanicity,urban,62.3,52.6,33.2
+PRY,Paraguay,age_cat,age 25+,65.1,44.9,42.6
+PRY,Paraguay,age_cat,ages 15-24,47.3,39.7,27.4
+PRY,Paraguay,education,prim edu or less,48.1,22.9,31.3
+PRY,Paraguay,education,secondary edu or more,69.8,57.6,44.4
+PRY,Paraguay,gender,men,61.8,43.6,41.9
+PRY,Paraguay,gender,women,60.1,43.7,36.3
+PRY,Paraguay,income,poorest 40%,50.1,31.6,30
+PRY,Paraguay,income,richest 60%,68.1,51.8,45.1
+PRY,Paraguay,laborforce,in laborforce,65.7,51.3,42.4
+PRY,Paraguay,laborforce,out of laborforce,50.6,27.2,31.8
+PRY,Paraguay,urbanicity,rural,57.6,41.1,39.2
+PRY,Paraguay,urbanicity,urban,65.8,47.5,38.8
+SLV,El Salvador,age_cat,age 25+,45.3,20,18.4
+SLV,El Salvador,age_cat,ages 15-24,36.8,19.8,13.3
+SLV,El Salvador,education,prim edu or less,36.5,13.7,12.1
+SLV,El Salvador,education,secondary edu or more,56.8,32.1,27.4
+SLV,El Salvador,gender,men,54.7,26,21.1
+SLV,El Salvador,gender,women,34.4,15.2,14.2
+SLV,El Salvador,income,poorest 40%,24.7,7.5,6.7
+SLV,El Salvador,income,richest 60%,55.8,28.3,24.3
+SLV,El Salvador,laborforce,in laborforce,54.6,26.5,23.1
+SLV,El Salvador,laborforce,out of laborforce,29.7,12,10.2
+SLV,El Salvador,urbanicity,rural,39.7,15.6,13.2
+SLV,El Salvador,urbanicity,urban,48.3,25.7,22.6
+LATAM,LATAM,age_cat,age 25+,59.1,37.7,31.8
+LATAM,LATAM,age_cat,ages 15-24,53.6,39.7,30.2
+LATAM,LATAM,education,prim edu or less,41.7,18.5,18.1
+LATAM,LATAM,education,secondary edu or more,67.3,48.2,38.8
+LATAM,LATAM,gender,men,62.3,42.3,35.6
+LATAM,LATAM,gender,women,53.9,34.2,27.6
+LATAM,LATAM,income,poorest 40%,46.6,26.6,22.5
+LATAM,LATAM,income,richest 60%,65.3,45.7,37.4
+LATAM,LATAM,laborforce,in laborforce,65.0,45.8,38.0
+LATAM,LATAM,laborforce,out of laborforce,45.2,24.2,19.9
+LATAM,LATAM,urbanicity,rural,53.9,32.6,29.5
+LATAM,LATAM,urbanicity,urban,62.2,43.2,33.5

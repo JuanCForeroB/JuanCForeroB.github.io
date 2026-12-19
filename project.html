@@ -10,35 +10,107 @@
   <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
 </head>
-<body class="portfolio-page">
-  <header class="compact-header">
-    <div class="header-info">
-      <h1>Juan Camilo Forero Buitrago</h1>
+<body class="coding-page project-page">
 
-      <p class="header-course">
-        PP434 · Automated Data Visualisation for Policymaking
-        <span>Autumn Term 2026/27</span>
-      </p>
-
-      <div class="header-social">
-        <a href="https://www.linkedin.com/in/jcforerob/">LinkedIn</a>
-        <a href="https://github.com/JuanCForeroB">GitHub</a>
-        <a href="FORERO__JuanCamilo_RESUME.pdf" target="_blank" rel="noopener">CV (PDF)</a>
-      </div>
-    </div>
-
-    <nav class="header-buttons" aria-label="Main navigation">
+  <header>
+    <strong>Juan Camilo Forero Buitrago</strong>
+    <nav aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="portfolio.html">Portfolio</a>
-      <a href="project.html" aria-current="page">Project ↗</a>
+      <a href="project.html" aria-current="page">Project</a>
     </nav>
   </header>
 
-  <div class="portfolio-layout">
-    <nav class="cc-menu" aria-label="Project sections">
+  <main>
+    <div class="hero"><div>
+      <small>PP434 · Automated Data Visualisation for Policymaking</small>
+      <br><small>Autumn Term 2026/27</small>
+      <h1>From access to use: <span>Digital payments and financial inclusion in Latin America</span> <em>(Colombia in focus)</em></h1>
+    </div></div>
+
+    <nav class="index" aria-label="Project sections">
       <a href="#aims">Aims</a>
       <a href="#data">Data</a>
       <a href="#tools">Tools</a>
       <a href="#analysis">Analysis</a>
       <a href="#conclusions">Conclusions</a>
       <a href="#replicate">Replicate</a>
+    </nav>
+
+    <article id="aims">
+      <h2>Aims</h2>
+      <p lang="es">La inclusión financiera puede ser un motor del desarrollo económico al facilitar el ahorro, la inversión y el acceso al crédito, reducir los costos de transacción y ampliar las oportunidades económicas de las personas y las empresas. Sin embargo, su potencial depende tanto del acceso a productos y servicios financieros útiles y asequibles como de su uso efectivo. En este contexto, el proyecto plantea la siguiente pregunta: <strong>¿hasta qué punto el acceso a una cuenta se traduce en el uso de pagos digitales en América Latina y dónde se ubica Colombia?</strong></p>
+    </article>
+
+    <!-- Add the corresponding content inside each hidden section and remove hidden. -->
+    <article id="data" hidden><h2>Data</h2></article>
+    <article id="tools" hidden><h2>Tools</h2></article>
+
+    <article id="analysis">
+      <h2>Analysis</h2>
+
+      <p lang="es">En América Latina, tanto la tenencia de cuentas como el uso de pagos digitales siguen siendo bajos, aunque existe una relación positiva entre ambos indicadores. En la mayoría de los países analizados, menos de la mitad de los adultos realizaron pagos digitales en 2024. Colombia se sitúa en una posición intermedia, con una tenencia de cuentas del 57% y un uso de pagos digitales del 43%. Estos resultados evidencian un amplio margen de mejora tanto en la expansión del acceso al sistema financiero como en la adopción de medios de pago digitales.</p>
+
+      <div class="panel">
+        <div id="Graph1"></div>
+      </div>
+
+      <p lang="es">Colombia ha registrado avances significativos en materia de inclusión financiera durante la última década. Entre 2014 y 2024, tanto la tenencia de cuentas como la proporción de adultos que realizaron pagos digitales aumentaron cerca de 18 puntos porcentuales. Sin embargo, este dinamismo se ha debilitado desde 2021, con una ligera reducción en la tenencia de cuentas y la recepción de pagos digitales, y un estancamiento en la realización de estos últimos. Estos resultados ponen de manifiesto el desafío de consolidar los avances alcanzados, ampliar la cobertura financiera y promover un mayor uso de los medios de pago digitales.</p>
+
+      <div class="panel">
+        <div id="Graph2"></div>
+      </div>
+
+      <p lang="es">Pese a los avances en inclusión financiera, Colombia presenta importantes brechas tanto en la tenencia de cuentas como en la realización y recepción de pagos digitales. Las mayores disparidades se concentran en el nivel educativo, la participación en la fuerza laboral y el ingreso. La dimensión laboral adquiere especial relevancia en un contexto de elevada informalidad, que puede dificultar la vinculación al sistema financiero y limitar el uso de medios de pago digitales. Estos resultados evidencian un amplio margen de mejora para promover una inclusión financiera más equitativa y fortalecer el acceso y uso efectivo de los servicios financieros.</p>
+
+      <div class="panel">
+        <div id="Graph3"></div>
+      </div>
+
+      <p lang="es"> La inclusión financiera en Colombia presenta una marcada concentración territorial. A septiembre de 2025, las ciudades y aglomeraciones concentraron el 84,3% de las cuentas de ahorro del país y el 85,0% de las cuentas activas reportadas. En contraste, los municipios rurales y rurales dispersos reunieron apenas 4 millones de los 96,1 millones de cuentas de ahorro existentes. Si bien esta distribución refleja, en parte, la concentración demográfica y económica del país, plantea interrogantes sobre el alcance y uso de los servicios financieros en los territorios de mayor ruralidad.</p>
+
+      <div class="panel" style=" display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 10px; align-items: start;">
+
+      <div id="Graph4"></div>
+      <div id="Graph5"></div>
+      </div>
+
+      
+
+    </article>
+
+    <article id="conclusions" hidden><h2>Conclusions</h2></article>
+    <article id="replicate" hidden><h2>Replicate</h2></article>
+  </main>
+
+  <footer>
+    <nav aria-label="Profile">
+      <a href="https://www.linkedin.com/in/jcforerob/">LinkedIn</a>
+      <a href="https://github.com/JuanCForeroB">GitHub</a>
+      <a href="FORERO__JuanCamilo_RESUME.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+    </nav>
+  </footer>
+
+  <script>
+    // Hide navigation links until their sections are ready.
+    document.querySelectorAll('.index a').forEach(link => {
+      if (document.querySelector(link.hash).hidden) link.remove();
+    });
+
+    let graph_1 = "Project_G1.json";
+    vegaEmbed('#Graph1', graph_1);
+
+    let graph_2 = "Project_G2.json";
+    vegaEmbed('#Graph2', graph_2);
+
+    let graph_3 = "Project_G3.json";
+    vegaEmbed('#Graph3', graph_3);
+
+    let graph_4 = "Project_G4.json";
+    vegaEmbed('#Graph4', graph_4);
+
+    let graph_5 = "Project_G5.json";
+    vegaEmbed('#Graph5', graph_5);
+  </script>
+</body>
+</html>

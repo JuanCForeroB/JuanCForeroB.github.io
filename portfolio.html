@@ -1,149 +1,53 @@
-<!DOCTYPE html>
-<!-- This HTML file provides a simple example of a portfolio page. It contains a header, a few sections, and a few charts. -->
-<!-- It works with the three css files in this folder: example1.css, example2.css and example3.css. -->
-<!-- The HTML file defines the structure of the page, and the CSS files define how it looks. -->
-<!-- The CSS examples are all designed to work with this page. Try swapping them out on line 29 and see what happens. -->
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy in charts | Juan Camilo Forero Buitrago</title>
+<link rel="stylesheet" href="Theme.css"></head>
+<body id="top" class="coding-page">
 
-<!-- Take a look around and make your own copy to adapt for your own use. -->
+<header><strong>Juan Camilo Forero Buitrago</strong>
+<nav><a href="index.html">Home</a><a href="#top" aria-current="page">Portfolio</a><a href="project.html">Project</a></nav></header>
+<div class="hero"><div><small>LSE &nbsp; / &nbsp; PP434 &nbsp; / &nbsp; 2026–27</small>
+<h1>Policy<br><em>in charts</em></h1></div>
+<div class="intro"><small>Autumn term · Portfolio</small><p>Ten coding challenges for <strong>Automated Data Visualisation for Policymaking</strong>, from embedding a first chart to mapping regional differences in food prices.</p>
+<a href="#cc1">Explore the challenges ↓</a></div></div>
 
-<!-- This is a comment -->
-<!-- Comments are not displayed in the browser -->
-<!-- They can be used to leave notes in the code -->
+<nav class="index" aria-label="Coding challenges"><a href="#cc1" aria-label="Challenge 1">01</a><a href="#cc2" aria-label="Challenge 2">02</a><a href="#cc3" aria-label="Challenge 3">03</a><a href="#cc4" aria-label="Challenge 4">04</a><a href="#cc5" aria-label="Challenge 5">05</a><a href="#cc6" aria-label="Challenge 6">06</a><a href="#cc7" aria-label="Challenge 7">07</a><a href="#cc8" aria-label="Challenge 8">08</a><a href="#cc9" aria-label="Challenge 9">09</a><a href="#cc10" aria-label="Challenge 10">10</a></nav><main>
 
-<html> 
-    <!-- HTML is heirarchial: tags like this define elements on the page. 
-    Each tag does something different. For example:
-        - The <html> tag defines the whole document.
-        - The <h1> tag defines a large heading
-        - The <p> tag defines a paragraph
-        - Tags appear as an opening <div> and closing </div> pair
-    -->
+<section id="cc1">
+<aside><small>CC01 / Coding challenge</small><h2>Hosting</h2><p>Two embedded charts explore the carbon footprint of food and inflation across four G7 economies.</p>
+<article>
+<div class="panel"><div id="Graph1"></div></div>
+<div class="panel"><div id="Graph2"></div></div>
+</article>
+</section>
 
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- The head tag links to resources our page needs and defines information about it. Tags in the <head> aren't displayed on the page. -->
+<section id="cc2">
+<aside><small>CC02 / Coding challenge</small><h2>Building</h2>
+<article>
+<div class="panel"><div id="Graph3"></div></div>
+<div class="panel"><div id="Graph4"></div></div>
+</article>
+</section>
 
-    <!-- This is a link to a stylesheet which contains rules about how each element on the page should be defined-->
-    <!-- Try swapping to example3.css or another, and take a look at each example.css to see if you understand it-->
-    <link rel="stylesheet" type="text/css" href="Theme.css">
-    <title>My Portfolio</title> <!-- The title displayed in the browser tab, not on the page itself -->
+<section id="cc3">
+<aside><small>CC03 / Policy debate</small><h2>Maths skills in Colombia</h2>
+<p>Should Colombia prioritise policies to improve students basic mathematics skills, narrow socioeconomic achievement gaps, and strengthen educational outcomes relative to other OECD member countries?</p><p>Colombia is lagged behind some Lain American peers and the OECD average. Uneven recent progress higlights the need for policies to improve educational outcomes.</p>
+<article>
+<div class="panel"><div id="Graph5"></div></div>
+<div class="panel"><div id="Graph6"></div></div>
+</article>
+</section>
 
-    <!-- This is a link to the vega-lite packages which we're using to make graphs -->
-    <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
-
-    <style>
-        /* CSS styles can be defined here, or in a separate CSS file */
-        #chartGrid {
-            display: flex;
-        }
-    
-</style>
-</head>
-    
-<body class="portfolio-page">
-    <header class="compact-header">
-  <div class="header-info">
-    <h1>Juan Camilo Forero Buitrago</h1>
-
-    <p class="header-course">
-      PP434 · Automated Data Visualisation for Policymaking
-      <span>Autumn Term 2026/27</span>
-    </p>
-
-    <div class="header-social">
-      <a href="https://www.linkedin.com/in/jcforerob/">LinkedIn</a>
-      <a href="https://github.com/JuanCForeroB">GitHub</a>
-        <a href="FORERO__JuanCamilo_RESUME.pdf" target="_blank" rel="noopener">CV (PDF)</a>
-    </div>
-  </div>
-
-  <nav class="header-buttons" aria-label="Main navigation">
-    <a href="index.html">Home</a>
-    <a href="portfolio.html" aria-current="page">Portfolio</a>
-    <a href="project.html">Project ↗</a>
-  </nav>
-</header>
-    
-<div class="portfolio-layout">
-    
-  <nav class="cc-menu" aria-label="Weekly task">
-    <strong>Task</strong>
-    <a href="#cc1">CC1 </a>
-    <a href="#cc2">CC2 </a>
-    <a href="#cc3">CC3 </a>
-    <a href="#cc4">CC4 </a>
-    <a href="#cc5">CC5 </a>
-    <a href="#cc6">CC6 </a>
-    <a href="#cc7">CC7 </a>
-    <a href="#cc8">CC8 </a>
-    <a href="#cc9">CC9 </a>
-    <a href="#cc10">CC10 </a>
-  </nav>
-
-  <main class="portfolio-content">
-
-<div class="portfolio-banner">
-  <h2>Portfolio</h2>
-  <p>
-    This page presents a collection of graphs and brief analyses
-    developed for the Automated Data Visualisation for Policymaking course.
-  </p>
-</div>
-    
-    <!-- We're organising the page into sections, with each section containing a chart, title and a description -->
-    
-      <section id="cc1">
-        <div class="chart-description">
-            <h2> CC1 | Hosting </h2>
-        </div>
-        <!-- This element will contain our vega-lite chart -->
-        <figure id="Graph1"></figure> <!-- we give it an id so we can put a vega-lite graph here with VegaEmbed -->
-        <figure id="Graph2"></figure>
-    </section>
-
-    <section id="cc2">
-         <div class="chart-description">
-            <h2> CC2 | Building </h2>
-        </div>
-        <div class="charts-row">
-        <figure id="Graph3"></figure>
-        <figure id="Graph4"></figure>
-         </div>
-    </section>
-
-  <section id="cc3">
-        <div class="chart-description">
-            <h2> CC3 | Policy debate </h2>
-
-        <p style="text-align: center; font-weight: 700; font-style: italic;
-          max-width: auto; margin: 24px auto;"> 
-          Should Colombia prioritise policies to improve students basic mathematics skills, narrow socioeconomic achievement gaps, and strengthen educational outcomes relative to other OECD member countries? 
-        </p>
-
-          <p>
-            Colombia is lagged behind some Lain American peers and the OECD average. Uneven recent progress higlights the need for policies to improve educational outcomes.
-        </p>
-
-        </div>
-    
-    <figure id="Graph5"></figure>
-    <figure id="Graph6"></figure>
-  
-  </section> 
-
-  <section id="cc4">
-  <div class="chart-description">
-    <h2>CC4 | Replicating and Improving a Chart</h2>
-
-    <h3>Original Chart</h3>
-    <figure>
+<section id="cc4">
+<aside><small>CC04 / Replicating and Improving a Chart</small><h2>Confidence in world leaders</h2>
+<article>
+<h3>Original chart</h3>
+<div class="panel"><figure>
       <img
-        src="Recreate_graph.png"
+        src="https://juancforerob.github.io/Recreate_graph.png"
         alt="Pew Research Center chart comparing confidence in Trump, Macron, Xi and Putin across 24 countries"
-        style="display: block; max-height: 500px; max-width: 100%; width: auto; height: auto; margin: 0 auto;"
+        class="original-chart"
       >
       <figcaption>
         Source: Pew Research Center,
@@ -151,27 +55,17 @@
           Spring 2025 Global Attitudes Survey
         </a>.
       </figcaption>
-    </figure>
-
-    <h3>Replicated Chart</h3>
-   <div style="display: flex; justify-content: center;">
-   <div id="Graph7"></div>
-   </div>
-   <h3>Improving Chart</h3>
-    </div>
-   <p>I replaced four bar panels with a dot plot on a shared percentage scale, using colour to distinguish leaders and make comparisons within countries easier.</p>
-   <div style="display: flex; justify-content: center;">
-   <div id="Graph8"></div>
+    </figure></div><h3>Replication</h3>
+<div class="panel"><div id="Graph7"></div></div><h3>Redesign</h3><p>I replaced four bar panels with a dot plot on a shared percentage scale, using colour to distinguish leaders and make comparisons within countries easier.</p>
+<div class="panel"><div id="Graph8"></div></div>
+</article>
 </section>
 
-  <section id="cc5">
-    <div class="chart-description">
-      <h2>CC5 | Accessing data</h2>
-      <h3>API task</h3>
-      <div style="display: flex; justify-content: center;"">
-      <div id="Graph9"></div> </div>
-
-      <p>The chart was constructed with data from the OECD data via API. The base URL is <a href="https://sdmx.oecd.org/public/rest/data/"></a> "https://sdmx.oecd.org/public/rest/data/".</p>
+<section id="cc5">
+<aside><small>CC05 / Coding challenge</small><h2>Accessing data</h2>
+<article>
+<h3>Development assistance in the G7</h3>
+<div class="panel"><div id="Graph9"></div></div><details><summary>How the OECD API request works ↓</summary><p>The chart was constructed with data from the OECD data via API. The base URL is <a href="https://sdmx.oecd.org/public/rest/data/"></a> "https://sdmx.oecd.org/public/rest/data/".</p>
 
       <p> The request identifies the OECD DAC1 dataflow and its version using <code>OECD.DCD.FSD,DSD_DAC1@DF_DAC1,1.8</code>. 
         After the slash, the filter key starts with the seven G7 donor codes (<code>CAN+FRA+DEU+ITA+JPN+GBR+USA</code>). 
@@ -183,61 +77,82 @@
       <p> The query parameters set 2025 as the latest year (<code>endPeriod=2025</code>), request that all dimensions be included at the observation level (<code>dimensionAtObservation=AllDimensions</code>), and specify CSV as the output format (<code>format=csvfile</code>).</p>
       <p> The API returns a tidy CSV in long format, with one row per donor and year. This query returns 56 observations for the seven G7 donors from 2018 to 2025.  
         The chart uses <code>DONOR</code> for the donor country, <code>TIME_PERIOD</code> for the year, and <code>OBS_VALUE</code> for ODA grant equivalents as a percentage of gross national income (GNI). Vega-Lite reads these columns directly without reshaping the data. </p>
-      </div>
-      <p style="text-align: left; overflow-wrap: anywhere;"> <strong>Full API request:</strong><br>https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC1@DF_DAC1,1.8/CAN+FRA+DEU+ITA+JPN+GBR+USA._Z.11002..1160..V+Q?endPeriod=2025&dimensionAtObservation=AllDimensions</p>
+      <p> <strong>Full API request:</strong><br>https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC1@DF_DAC1,1.8/CAN+FRA+DEU+ITA+JPN+GBR+USA._Z.11002..1160..V+Q?endPeriod=2025&dimensionAtObservation=AllDimensions</p>
       
-      <h3> Scraper task</h3>
+      </details><h3>Inflation in Colombia</h3><p>I scraped Colombia’s annual inflation data from FRED using BeautifulSoup, exported it as a CSV with pandas, and charted inflation over time in Vega-Lite.</p>
+<div class="panel"><div id="Graph10"></div></div>
+<a href="https://colab.research.google.com/drive/10iTlxp2HAuk9GcIdbZJswvwU-wZyM5cI#scrollTo=jpGhg9aU9n_s">View the Colab notebook</a>
+</article>
+</section>
 
-      <p> <strong>1. Link Google Collab python notebook </strong> <a href="https://colab.research.google.com/drive/10iTlxp2HAuk9GcIdbZJswvwU-wZyM5cI#scrollTo=jpGhg9aU9n_s"> click here </a> </p>
-      <p> <strong>2. A chart built with the data from the previous point:</strong></p>
-      <div style="display: flex; justify-content: center;">
-        <div id="Graph10"></div>
-      </div>
-      <p> <strong>3. Comment:</strong> I scraped Colombia’s annual inflation data from FRED using BeautifulSoup, exported it as a CSV with pandas, and charted inflation over time in Vega-Lite.</p>
-    </section>
+<section id="cc6">
+<aside><small>CC06 / Loops</small><h2>UK devolution dashboard</h2>
+<article>
+<a href="DevolutionDashboard.html">Open the dashboard</a>
+</article>
+</section>
 
-  <section id="cc6">
-    <div class="chart-description">
-      <h2>CC6 | Loops</h2>
-      <p> <a href="DevolutionDashboard.html"> Link to Devolution dashboard </a></p>
+<section id="cc7">
+<aside><small>CC07 / Coding challenge</small><h2>Mapping the UK</h2>
+<article>
+<div class="panel"><div id="Graph11"></div></div>
+<div class="panel"><div id="Graph12"></div></div>
+</article>
+</section>
+
+<section id="cc8">
+<aside><small>CC08 / Coding challenge</small><h2>The cost of a meal</h2>
+<p>Using AutoCPI menu-photo prices, summarised as annual medians by meal and region, I kept seven main meals. The line chart indexes UK prices to 2017 = 100. The map averages each region's 2025 prices relative to the UK median, showing London is most expensive.</p>
+<article>
+<div class="panel"><div id="Graph13"></div></div>
+<div class="panel"><div id="Graph14"></div></div>
+<a href="https://colab.research.google.com/drive/1yJwaT8tfE9oDHnGwUyIFboJ4CaMiQdaV#scrollTo=UolUJgky9yOy">View the Colab notebook</a>
+</article>
+</section>
+
+<section id="cc9">
+
+  <aside>
+    <small>CC09 / Coding challenge</small>
+    <h2>Interactive charts</h2>
+  </aside>
+
+  <article>
+
+    <div class="panel" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 10px; align-items: start;">
+
+      <div id="Graph15"></div>
+      <div id="Graph16"></div>
 
     </div>
-  </section>
 
-  <section id="cc7">
-    <div class="chart-description">
-      <h2>CC7 | Maps</h2>
-      <div id="Graph11" style="display: flex;"></div>
-      <div id="Graph12" style="display: flex;"></div>
-    </div>
-  </section>
+  </article>
 
-  <section id="cc8">
-    <div class="chart-description">
-      <h2>CC8 | Big data: Extracting a story from millions of prices </h2>
-       <p>Using AutoCPI menu-photo prices, summarised as annual medians by meal and region, I kept seven main meals. The line chart indexes UK prices to 2017 = 100. The map averages each region's 2025 prices relative to the UK median, showing London is most expensive.</p>
-      <p> <strong>Link Google Collab python notebook </strong> <a href="https://colab.research.google.com/drive/1yJwaT8tfE9oDHnGwUyIFboJ4CaMiQdaV#scrollTo=UolUJgky9yOy"> click here </a> </p>
-       <div id="Graph13" style="display: flex"></div>
-      <div id="Graph14" style="display: flex;"></div>
-    </div>
-  </section>
+</section>
 
- <section id="cc9">
-    <div class="chart-description">
-      <h2>CC9 | Interactive charts</h2>
-    </div>
-  </section>
+<section id="cc10">
+<aside><small>CC10 / Coding challenge</small><h2>Advanced analysis and machine learning</h2>
+<article>
+</article>
+</section>
+</main>
+<footer><a href="#top">Back to top ↑</a><nav>
+      <a href="https://www.linkedin.com/in/jcforerob/">LinkedIn</a>
+      <a href="https://github.com/JuanCForeroB">GitHub</a>
+        <a href="FORERO__JuanCamilo_RESUME.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+    </nav></footer>
+<script>
+const links=[...document.querySelectorAll('.index a')];
+function highlight(){
+ const current=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<innerHeight*.38).pop()||links[0];
+ links.forEach(a=>a.classList.toggle('active',a===current));
+}
+addEventListener('scroll',highlight,{passive:true});highlight();
 
-  <section id="cc10">
-    <div class="chart-description">
-      <h2>CC10 | Advance Analysis and Machine Learning (ML)</h2>
-    </div>
-  </section>
-
-</main> <!-- End of portfolio-content -->
-</div>  <!-- End of portfolio-layout -->
-
-    <!-- This is a script, it's a way to run JavaScript code on the page -->
+</script>
+<script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
     <script>
         // This is a comment in JavaScript - it's a different language to HTML and CSS
 
@@ -282,6 +197,12 @@
 
         let graph_14="Map_prices meal.json"
         vegaEmbed ('#Graph14', graph_14)
+
+        let graph_15="Project_G3.json"
+        vegaEmbed ('#Graph15', graph_15)
+
+        let graph_16="Project_G4.json"
+        vegaEmbed ('#Graph16', graph_16)
     </script>
 
 </body>

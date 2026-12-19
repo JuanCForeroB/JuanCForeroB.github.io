@@ -1,0 +1,144 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "background": "#FFFDF8",
+  "width": 520,
+  "height": 340,
+  "padding": 15,
+  "title": {
+    "text": "Financial inclusion gaps in Latin America",
+    "subtitle": [
+      "Absolute differences between population groups, 2024",
+      "Dashed line indicates the LATAM benchmark",
+      "Source: World Bank, Global Findex 2025"
+    ],
+    "anchor": "start",
+    "color": "#123F49",
+    "fontSize": 18,
+    "subtitleFontSize": 11,
+    "subtitleColor": "#64748B",
+    "offset": 16
+  },
+  "data": {
+    "url": "https://raw.githubusercontent.com/JuanCForeroB/JuanCForeroB.github.io/refs/heads/main/findex_gaps_2024.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "account": "number",
+        "payments_made": "number",
+        "payments_received": "number"
+      }
+    }
+  },
+  "params": [
+    {
+      "name": "gapType",
+      "value": "gender",
+      "bind": {
+        "input": "select",
+        "name": "Gap type: ",
+        "options": [
+          "gender",
+          "income",
+          "education",
+          "age_cat",
+          "laborforce",
+          "urbanicity"
+        ],
+        "labels": [
+          "Gender",
+          "Income",
+          "Education",
+          "Age",
+          "Labour force participation",
+          "Urban–rural"
+        ]
+      }
+    },
+    {
+      "name": "indicator",
+      "value": "account",
+      "bind": {
+        "input": "select",
+        "name": "Indicator: ",
+        "options": ["account", "payments_made", "payments_received"],
+        "labels": [
+          "Account ownership",
+          "Digital payments made",
+          "Digital payments received"
+        ]
+      }
+    }
+  ],
+  "transform": [
+    {"filter": "datum.dimension == gapType"},
+    {"calculate": "datum[indicator]", "as": "pct"},
+    {
+      "aggregate": [
+        {"op": "max", "field": "pct", "as": "high"},
+        {"op": "min", "field": "pct", "as": "low"},
+        {"op": "valid", "field": "pct", "as": "n"}
+      ],
+      "groupby": ["country"]
+    },
+    {"filter": "datum.n == 2"},
+    {"calculate": "datum.high - datum.low", "as": "gap"}
+  ],
+  "encoding": {
+    "x": {
+      "field": "gap",
+      "type": "quantitative",
+      "title": "Gap (percentage points)"
+    },
+    "tooltip": [
+      {"field": "country", "type": "nominal", "title": "Country / Region"},
+      {
+        "field": "gap",
+        "type": "quantitative",
+        "title": "Gap (pp)",
+        "format": ".1f"
+      }
+    ]
+  },
+  "layer": [
+    {
+      "transform": [{"filter": "datum.country != 'LATAM'"}],
+      "mark": {"type": "bar", "size": 14, "cornerRadiusEnd": 3},
+      "encoding": {
+        "y": {
+          "field": "country",
+          "type": "nominal",
+          "sort": "-x",
+          "title": null
+        },
+        "color": {
+          "condition": {
+            "test": "datum.country == 'Colombia'",
+            "value": "#C8102E"
+          },
+          "value": "#487BBC"
+        }
+      }
+    },
+    {
+      "transform": [{"filter": "datum.country == 'LATAM'"}],
+      "mark": {
+        "type": "rule",
+        "color": "#123F49",
+        "strokeDash": [5, 5],
+        "strokeWidth": 2
+      }
+    }
+  ],
+  "config": {
+    "view": {"stroke": null},
+    "axis": {
+      "labelColor": "#123F49",
+      "titleColor": "#123F49",
+      "gridColor": "#E5E1D8",
+      "domain": false,
+      "ticks": false,
+      "labelPadding": 8,
+      "titlePadding": 12
+    }
+  }
+}

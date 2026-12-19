@@ -1,0 +1,124 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "background": "#FFFDF8",
+  "width": 560,
+  "height": 340,
+  "padding": 20,
+  "title": {
+    "text": ["Account ownership and digital payments  in Colombia"],
+    "subtitle": [
+      "Share of adults aged 15+ (%) | Source: World Bank, Global Findex 2025",
+      "Digital payments were not measured in 2011."
+    ],
+    "anchor": "start",
+    "color": "#123F49",
+    "fontSize": 18,
+    "subtitleFontSize": 11,
+    "subtitleColor": "#64748B",
+    "offset": 16
+  },
+  "data": {
+    "url": "https://api.worldbank.org/v2/country/COL/indicator/FX.OWN.TOTL.ZS?format=json&date=2011:2024&per_page=100",
+    "format": {"type": "json", "property": "1"}
+  },
+  "transform": [
+    {
+      "lookup": "date",
+      "from": {
+        "data": {
+          "url": "https://api.worldbank.org/v2/country/COL/indicator/g20.made?format=json&date=2011:2024&per_page=100",
+          "format": {"type": "json", "property": "1"}
+        },
+        "key": "date",
+        "fields": ["value"]
+      },
+      "as": ["Makes digital payments"]
+    },
+    {
+      "lookup": "date",
+      "from": {
+        "data": {
+          "url": "https://api.worldbank.org/v2/country/COL/indicator/g20.received?format=json&date=2011:2024&per_page=100",
+          "format": {"type": "json", "property": "1"}
+        },
+        "key": "date",
+        "fields": ["value"]
+      },
+      "as": ["Receives digital payments"]
+    },
+    {
+      "fold": ["value", "Makes digital payments", "Receives digital payments"],
+      "as": ["Indicator", "Percentage"]
+    },
+    {"filter": "isValid(datum.Percentage)"}
+  ],
+  "mark": {
+    "type": "line",
+    "strokeWidth": 2.5,
+    "point": {"filled": true, "size": 70}
+  },
+  "encoding": {
+    "x": {
+      "field": "date",
+      "type": "quantitative",
+      "title": null,
+      "scale": {"domain": [2010, 2025]},
+      "axis": {
+        "values": [2011, 2014, 2017, 2021, 2024],
+        "format": "d",
+        "grid": false
+      }
+    },
+    "y": {
+      "field": "Percentage",
+      "type": "quantitative",
+      "title": "% of adults",
+      "scale": {"domain": [0, 70]},
+      "axis": {"tickCount": 7}
+    },
+    "color": {
+      "field": "Indicator",
+      "type": "nominal",
+      "scale": {
+        "domain": [
+          "value",
+          "Makes digital payments",
+          "Receives digital payments"
+        ],
+        "range": ["#123F49", "#E4572E", "#2A9D8F"]
+      },
+      "legend": {
+        "title": null,
+        "orient": "bottom",
+        "direction": "horizontal",
+        "columns": 3,
+        "labelExpr": "datum.label == 'value' ? 'Has an account' : datum.label",
+        "labelFontSize": 12,
+        "labelColor": "#123F49",
+        "symbolStrokeWidth": 3,
+        "columnPadding": 20,
+        "offset": 20
+      }
+    },
+    "tooltip": [
+      {"field": "date", "title": "Year", "type": "quantitative", "format": "d"},
+      {
+        "field": "Percentage",
+        "title": "% of adults",
+        "type": "quantitative",
+        "format": ".1f"
+      }
+    ]
+  },
+  "config": {
+    "view": {"stroke": null},
+    "axis": {
+      "labelColor": "#123F49",
+      "titleColor": "#123F49",
+      "gridColor": "#E5E1D8",
+      "domain": false,
+      "ticks": false,
+      "labelPadding": 8
+    }
+  }
+}

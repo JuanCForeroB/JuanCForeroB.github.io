@@ -983,3 +983,41 @@ body.coding-page {
   max-width: 100%;
   height: auto !important;
 }
+
+
+/* Sticky header */
+
+body.home-page header,
+body.coding-page header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #f7f3eb;
+}
+
+/* Coding challenges navigation */
+
+.coding-page .index {
+  position: sticky;
+  top: 71px;
+  z-index: 999;
+  background: #f7f3eb;
+}
+
+/* Navigation offset */
+
+html:has(.coding-page) {
+  scroll-padding-top: 145px;
+}
+
+/* Mobile devices */
+
+@media (max-width: 600px) {
+  .coding-page .index {
+    top: 109px;
+  }
+
+  html:has(.coding-page) {
+    scroll-padding-top: 185px;
+  }
+}

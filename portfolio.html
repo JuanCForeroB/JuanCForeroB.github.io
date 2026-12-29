@@ -7,15 +7,18 @@
 
 <header><strong>Juan Camilo Forero Buitrago</strong>
 <nav><a href="index.html">Home</a><a href="#top" aria-current="page">Portfolio</a><a href="project.html">Project</a></nav></header>
-<div class="hero"><div><small>LSE &nbsp; / &nbsp; PP434 &nbsp; / &nbsp; 2026–27</small>
-<h1>Data<br><em>visualisation for Policymaking</em></h1></div>
-<div class="intro"><small>Autumn term · Portfolio</small><p> weekly challenges for <strong>Automated Data Visualisation for Policymaking</strong>.</p>
-<a href="#cc1">Explore the challenges ↓</a></div></div>
+
+<div class="hero"><div>
+
+  <h1>Policy<br><em>in charts</em></h1></div>
+
+<div class="intro"><small>Autumn term · Portfolio</small><p>On this page, you can explore ten coding challenges and weekly tasks completed as part of the Automated Data Visualisation for Policymaking course.</p>
+</div></div>
 
 <nav class="index" aria-label="Coding challenges"><a href="#cc1" aria-label="Challenge 1">01</a><a href="#cc2" aria-label="Challenge 2">02</a><a href="#cc3" aria-label="Challenge 3">03</a><a href="#cc4" aria-label="Challenge 4">04</a><a href="#cc5" aria-label="Challenge 5">05</a><a href="#cc6" aria-label="Challenge 6">06</a><a href="#cc7" aria-label="Challenge 7">07</a><a href="#cc8" aria-label="Challenge 8">08</a><a href="#cc9" aria-label="Challenge 9">09</a><a href="#cc10" aria-label="Challenge 10">10</a></nav><main>
 
 <section id="cc1">
-<aside><small>CC01 / Coding challenge</small><h2>Hosting</h2><p>Two embedded charts explore the carbon footprint of food and inflation across four G7 economies.</p>
+<aside><small>CC01 / Coding challenge</small><h2>Hosting</h2>
 <article>
 <div class="panel"><div id="Graph1"></div></div>
 <div class="panel"><div id="Graph2"></div></div>
@@ -67,19 +70,30 @@
 <h3>Development assistance in the G7</h3>
 <div class="panel"><div id="Graph9"></div></div><details><summary>How the OECD API request works ↓</summary><p>The chart was constructed with data from the OECD data via API. The base URL is <a href="https://sdmx.oecd.org/public/rest/data/"></a> "https://sdmx.oecd.org/public/rest/data/".</p>
 
-      <p> The request identifies the OECD DAC1 dataflow and its version using <code>OECD.DCD.FSD,DSD_DAC1@DF_DAC1,1.8</code>. 
-        After the slash, the filter key starts with the seven G7 donor codes (<code>CAN+FRA+DEU+ITA+JPN+GBR+USA</code>). 
-        The plus signs select multiple donors within the same dimension.</p>
-      <p> The rest of the filter key (<code>._Z.11002..1160..V+Q</code>) sets the sector to “not applicable” (<code>_Z</code>), 
-        selects ODA grant equivalents as a percentage of GNI (<code>11002</code>), and specifies the grant-equivalent flow type (<code>1160</code>). 
-        The two blank positions leave tying status and unit of measure unrestricted. 
-        The request includes both current (<code>V</code>) and constant(<code>Q</code>) prices. </p>
-      <p> The query parameters set 2025 as the latest year (<code>endPeriod=2025</code>), request that all dimensions be included at the observation level (<code>dimensionAtObservation=AllDimensions</code>), and specify CSV as the output format (<code>format=csvfile</code>).</p>
-      <p> The API returns a tidy CSV in long format, with one row per donor and year. This query returns 56 observations for the seven G7 donors from 2018 to 2025.  
-        The chart uses <code>DONOR</code> for the donor country, <code>TIME_PERIOD</code> for the year, and <code>OBS_VALUE</code> for ODA grant equivalents as a percentage of gross national income (GNI). Vega-Lite reads these columns directly without reshaping the data. </p>
-      <p> <strong>Full API request:</strong><br>https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC1@DF_DAC1,1.8/CAN+FRA+DEU+ITA+JPN+GBR+USA._Z.11002..1160..V+Q?endPeriod=2025&dimensionAtObservation=AllDimensions</p>
-      
-      </details><h3>Inflation in Colombia</h3><p>I scraped Colombia’s annual inflation data from FRED using BeautifulSoup, exported it as a CSV with pandas, and charted inflation over time in Vega-Lite.</p>
+<p>The request identifies the OECD DAC1 dataflow and its version using<code>OECD.DCD.FSD,DSD_DAC1@DF_DAC1,1.8</code>. After the slash, the filter key starts with the seven G7 donor codes (<code>CAN+FRA+DEU+ITA+JPN+GBR+USA</code>). The plus signs select multiple donors within the same dimension. </p>
+
+<p> The rest of the filter key (<code>._Z.11002..1160..V+Q</code>) selects the not-applicable category (<code>_Z</code>), 
+  ODA grant equivalents as a percentage of GNI (<code>11002</code>), and the grant-equivalent flow type (<code>1160</code>). 
+  The two blank positions leave tying status and unit of measure unrestricted. The request includes both current (<code>V</code>) and constant (<code>Q</code>) prices. </p>
+
+<p> The query parameters specify the requested period from 2000 to 2025 (<code>startPeriod=2000&amp;endPeriod=2025</code>), 
+  request that all dimensions be included at the observation level (<code>dimensionAtObservation=AllDimensions</code>), 
+  and specify CSV as the output format (<code>format=csv</code>). </p>
+
+<p> The API returns data in long format. The chart uses <code>DONOR</code> to identify donor countries, 
+  <code>TIME_PERIOD</code> to represent years, and <code>OBS_VALUE</code> to measure ODA grant equivalents as a percentage of gross national income (GNI). 
+  Vega-Lite explicitly parses year and observation values as numerical variables and excludes missing observations before plotting. </p>
+
+<p> This approach enables direct, automated and reproducible data retrieval from the OECD API without requiring intermediate files or manual data reshaping.</p>
+
+<p>
+  <strong>Full API request:</strong><br>
+  <code style="overflow-wrap: anywhere;"> https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC1@DF_DAC1,1.8/CAN+FRA+DEU+ITA+JPN+GBR+USA._Z.11002..1160..V+Q?startPeriod=2000&amp;endPeriod=2025&amp;dimensionAtObservation=AllDimensions&amp;format=csv </code>
+</p>
+
+
+</details><h3>Inflation in Colombia</h3><p>I scraped Colombia’s annual inflation data from FRED using BeautifulSoup, exported it as a CSV with pandas, and charted inflation over time in Vega-Lite.</p>
+
 <div class="panel"><div id="Graph10"></div></div>
 <a href="https://colab.research.google.com/drive/10iTlxp2HAuk9GcIdbZJswvwU-wZyM5cI#scrollTo=jpGhg9aU9n_s">View the Colab notebook</a>
 </article>

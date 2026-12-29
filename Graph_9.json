@@ -1,10 +1,11 @@
+
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "background": "#FFFDF8",
   "padding": 20,
   "title": {
-    "text": "Net ODA disbursements as a share of GNI, by donor",
-    "subtitle": "Source: OECD acces via API | Note: flows by provider",
+    "text": "Official development assistance as a share of GNI",
+    "subtitle": "Source: OECD via API | G7 countries",
     "anchor": "start",
     "color": "#123F49",
     "fontSize": 19,
@@ -15,29 +16,70 @@
   "width": 600,
   "height": 320,
   "data": {
-    "url": "https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC1@DF_DAC1,1.8/CAN+FRA+DEU+ITA+JPN+GBR+USA._Z.11002..1160..V+Q?endPeriod=2025&dimensionAtObservation=AllDimensions&format=csvfile",
-    "format": {"type": "csv"}
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC1@DF_DAC1,1.8/CAN+FRA+DEU+ITA+JPN+GBR+USA._Z.11002..1160..V+Q?startPeriod=2000&endPeriod=2025&dimensionAtObservation=AllDimensions&format=csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "TIME_PERIOD": "number",
+        "OBS_VALUE": "number"
+      }
+    }
   },
-  "mark": {"type": "line", "point": true},
+  "transform": [
+    {
+      "filter": "isValid(datum.OBS_VALUE)"
+    }
+  ],
+  "mark": {
+    "type": "line",
+    "point": true,
+    "strokeWidth": 2
+  },
   "encoding": {
     "x": {
       "field": "TIME_PERIOD",
       "type": "ordinal",
       "sort": "ascending",
-      "title": "Year"
+      "title": "Year",
+      "axis": {
+        "labelAngle": 0
+      }
     },
-    "y": {"field": "OBS_VALUE", "type": "quantitative", "title": "% of GNI"},
+    "y": {
+      "field": "OBS_VALUE",
+      "type": "quantitative",
+      "title": "% of GNI"
+    },
     "color": {
       "field": "DONOR",
-      "type": "value",
+      "type": "nominal",
       "title": "Country",
-      "scale": {"scheme": "darkmulti"}
+      "scale": {
+        "scheme": "turbo"
+      }
     },
     "tooltip": [
-      {"field": "DONOR", "title": "Country"},
-      {"field": "TIME_PERIOD", "type": "ordinal", "title": "Year"},
-      {"field": "OBS_VALUE", "type": "quantitative", "title": "Value"}
+      {
+        "field": "DONOR",
+        "type": "nominal",
+        "title": "Country"
+      },
+      {
+        "field": "TIME_PERIOD",
+        "type": "ordinal",
+        "title": "Year"
+      },
+      {
+        "field": "OBS_VALUE",
+        "type": "quantitative",
+        "title": "% of GNI",
+        "format": ".2f"
+      }
     ]
   },
-  "config": {}
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
 }

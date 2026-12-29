@@ -2,8 +2,8 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "description": "Total savings accounts by municipality in Colombia.",
   "background": "#FFFDF8",
-  "width": 370,
-  "height": 425,
+  "width": 320,
+  "height": 400,
   "padding": 12,
   "title": {
     "text": {
@@ -13,11 +13,11 @@
       "expr": "['Colombia · ' + ({'': 'All municipalities', 'Ciudades y aglomeraciones': 'Cities and agglomerations', 'Intermedio': 'Intermediate', 'Rural': 'Rural', 'Rural disperso': 'Dispersed rural'})[area], 'Source: Banca de las Oportunidades', 'Grey: missing data or outside the selected group']"
     },
     "anchor": "start",
-    "fontSize": 17,
+    "fontSize": 18,
     "color": "#123F49",
     "subtitleColor": "#64748B",
     "subtitleFontSize": 11,
-    "offset": 10
+    "offset": 16
   },
   "params": [
     {

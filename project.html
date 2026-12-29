@@ -23,9 +23,7 @@
 
   <main>
     <div class="hero"><div>
-      <small>PP434 · Automated Data Visualisation for Policymaking</small>
-      <br><small>Autumn Term 2026/27</small>
-      <h1>From access to use: <span>Digital payments and financial inclusion in Latin America</span> <em>(Colombia in focus)</em></h1>
+      <h1><span>Having an account is not enough:</span> <em>financial inclusion and digital payments in Colombia</em></h1>
     </div></div>
 
     <nav class="index" aria-label="Project sections">
@@ -51,30 +49,68 @@
 
       <p lang="es">En América Latina, tanto la tenencia de cuentas como el uso de pagos digitales siguen siendo bajos, aunque existe una relación positiva entre ambos indicadores. En la mayoría de los países analizados, menos de la mitad de los adultos realizaron pagos digitales en 2024. Colombia se sitúa en una posición intermedia, con una tenencia de cuentas del 57% y un uso de pagos digitales del 43%. Estos resultados evidencian un amplio margen de mejora tanto en la expansión del acceso al sistema financiero como en la adopción de medios de pago digitales.</p>
 
-      <div class="panel">
-        <div id="Graph1"></div>
+      <div class="replication-panel">
+      <div class="chart-side">
+        <figure id="Graph1" style="display: flex; justify-content: center;"></figure> </div>
+        <aside class="replication-side">
+          <h3>Replication details</h3>
+          <h3>Data source</h3>
+          <p> World Bank — Global Findex Database (2025 edition). Indicators: account ownership <code>(account.t.d)</code> and digital payments <code>(g20.made)</code>. </p>
+          <h3>Methodology</h3>
+          <p> Both indicators are extracted directly from the World Bank API in a single request. Data are filtered and reshaped by country using Vega-Lite transformations, ensuring automation and reproducibility without intermediate files.</p>
+        </aside>
       </div>
 
       <p lang="es">Colombia ha registrado avances significativos en materia de inclusión financiera durante la última década. Entre 2014 y 2024, tanto la tenencia de cuentas como la proporción de adultos que realizaron pagos digitales aumentaron cerca de 18 puntos porcentuales. Sin embargo, este dinamismo se ha debilitado desde 2021, con una ligera reducción en la tenencia de cuentas y la recepción de pagos digitales, y un estancamiento en la realización de estos últimos. Estos resultados ponen de manifiesto el desafío de consolidar los avances alcanzados, ampliar la cobertura financiera y promover un mayor uso de los medios de pago digitales.</p>
 
-      <div class="panel">
-        <div id="Graph2"></div>
+      <div class="replication-panel">
+      <div class="chart-side">
+        <figure id="Graph2" style="display: flex; justify-content: center;"></figure> </div>
+        <aside class="replication-side">
+          <h3>Replication details</h3>
+          <h3>Data source</h3>
+          <p> World Bank — Global Findex Database (2025 edition). Indicators: account ownership (FX.OWN.TOTL.ZS), digital payments made (g20.made) and digital payments received (g20.received). </p>
+          <h3>Methodology</h3>
+          <p> The three indicators are extracted directly from the World Bank API and merged by year using Vega-Lite's lookup transformation. Data are reshaped into long format using fold, and missing observations are excluded.</p>
+        </aside>
       </div>
 
       <p lang="es">Pese a los avances en inclusión financiera, Colombia presenta importantes brechas tanto en la tenencia de cuentas como en la realización y recepción de pagos digitales. Las mayores disparidades se concentran en el nivel educativo, la participación en la fuerza laboral y el ingreso. La dimensión laboral adquiere especial relevancia en un contexto de elevada informalidad, que puede dificultar la vinculación al sistema financiero y limitar el uso de medios de pago digitales. Estos resultados evidencian un amplio margen de mejora para promover una inclusión financiera más equitativa y fortalecer el acceso y uso efectivo de los servicios financieros.</p>
 
-      <div class="panel">
-        <div id="Graph3"></div>
+      <div class="replication-panel">
+      <div class="chart-side">
+        <figure id="Graph3" style="display: flex; justify-content: center;"></figure> </div>
+        <aside class="replication-side">
+          <h3>Replication details</h3>
+          <h3>Data source</h3>
+          <p> World Bank — Global Findex Database (2025 edition). Indicators: account ownership (account), digital payments made (payments_made) and digital payments received (payments_received), disaggregated by gender, income, education, age, labour force participation and urban–rural location. </p>
+          <h3>Methodology</h3>
+          <p> Data are cleaned using a Python notebook and exported as a CSV hosted on GitHub. Financial inclusion gaps are dynamically calculated in Vega as the absolute difference between two population groups, expressed in percentage points. </p>
+        </aside>
       </div>
 
       <p lang="es"> La inclusión financiera en Colombia presenta una marcada concentración territorial. A septiembre de 2025, las ciudades y aglomeraciones concentraron el 84,3% de las cuentas de ahorro del país y el 85,0% de las cuentas activas reportadas. En contraste, los municipios rurales y rurales dispersos reunieron apenas 4 millones de los 96,1 millones de cuentas de ahorro existentes. Si bien esta distribución refleja, en parte, la concentración demográfica y económica del país, plantea interrogantes sobre el alcance y uso de los servicios financieros en los territorios de mayor ruralidad.</p>
 
-      <div class="panel" style=" display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 10px; align-items: start;">
+    <div class="replication-panel">
+      <div class="chart-side">
+         <div class="panel" style=" display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start;">
+            <div id="Graph4"></div>
+            <div id="Graph5"></div>
+        </div>
+    </div>
+    <aside class="replication-side">
 
-      <div id="Graph4"></div>
-      <div id="Graph5"></div>
-      </div>
+        <h3>Replication details</h3>
 
+        <h3>Data source</h3>
+        <p> Banca de las Oportunidades (2019–2025). Municipal-level data on total and active savings accounts, complemented by a GeoJSON file containing Colombian municipal boundaries</p>
+
+        <h3>Methodology</h3>
+        <p> Seven Excel files were consolidated and cleaned using a Python notebook. DANE municipal codes were standardised and validated before merging financial data with geographical boundaries using Vega-Lite's lookup transformation.</p>
+
+    </aside>
+
+</div>
       
 
     </article>

@@ -984,40 +984,78 @@ body.coding-page {
   height: auto !important;
 }
 
+.replication-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
 
-/* Sticky header */
+    background: #FFFDF8;
+    border: 1px solid #E1E3D9;
+    border-radius: 18px;
 
-body.home-page header,
-body.coding-page header {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  background: #f7f3eb;
+    padding: 28px;
+    margin: 30px auto;
+    max-width: 1400px;
+    box-sizing: border-box;
 }
 
-/* Coding challenges navigation */
-
-.coding-page .index {
-  position: sticky;
-  top: 71px;
-  z-index: 999;
-  background: #f7f3eb;
+.chart-side {
+    min-width: 0;
+    overflow-x: auto;
 }
 
-/* Navigation offset */
-
-html:has(.coding-page) {
-  scroll-padding-top: 145px;
+.chart-side figure {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    background: transparent;
 }
 
-/* Mobile devices */
-
-@media (max-width: 600px) {
-  .coding-page .index {
-    top: 109px;
-  }
-
-  html:has(.coding-page) {
-    scroll-padding-top: 185px;
-  }
+.replication-side {
+    border-left: 1px solid #E1E3D9;
+    padding-left: 25px;
+    color: #123F49;
 }
+
+.replication-side h3 {
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.replication-side h4 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.replication-side p,
+.replication-side li {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.replication-side ol {
+    padding-left: 20px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+
+    .replication-panel {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .replication-side {
+        border-left: none;
+        border-top: 1px solid #E1E3D9;
+        padding-left: 0;
+        padding-top: 20px;
+    }
+}
+grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)) 

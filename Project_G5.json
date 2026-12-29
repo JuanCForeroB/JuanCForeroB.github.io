@@ -2,8 +2,8 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "description": "Active savings accounts by municipality in Colombia.",
   "background": "#FFFDF8",
-  "width": 370,
-  "height": 425,
+  "width": 320,
+  "height": 400,
   "padding": 12,
   "title": {
     "text": {

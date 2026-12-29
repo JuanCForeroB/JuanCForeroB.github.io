@@ -1,9 +1,9 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "background": "#FFFDF8",
-  "width": 520,
-  "height": 340,
-  "padding": 15,
+  "width": 370,
+  "height": 425,
+  "padding": 12,
   "title": {
     "text": "Financial inclusion gaps in Latin America",
     "subtitle": [
@@ -12,10 +12,10 @@
       "Source: World Bank, Global Findex 2025"
     ],
     "anchor": "start",
-    "color": "#123F49",
     "fontSize": 18,
-    "subtitleFontSize": 11,
+    "color": "#123F49",
     "subtitleColor": "#64748B",
+    "subtitleFontSize": 11,
     "offset": 16
   },
   "data": {
